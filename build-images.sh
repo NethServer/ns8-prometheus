@@ -25,7 +25,7 @@ if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-prom
 fi
 
 echo "Build static UI files with node..."
-buildah run --env="NODE_OPTIONS=--openssl-legacy-provider" nodebuilder-prometheus sh -c "cd /usr/src/ui && yarn install && yarn build"
+buildah run --env="NODE_OPTIONS=--openssl-legacy-provider" nodebuilder-prometheus sh -c "cd /usr/src/ui && yarn install --immutable && yarn build"
 
 # Add imageroot directory to the container image
 buildah add "${container}" imageroot /imageroot
